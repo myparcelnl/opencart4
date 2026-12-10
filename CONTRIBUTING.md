@@ -1,31 +1,36 @@
 # Contributing
 
-Thanks for helping improve MyParcel for OpenCart.
+## Rules
 
-For a substantial change, please open an issue first so the approach and scope
-can be discussed. Keep pull requests focused and include tests for changed
-behaviour.
+- **Every pull request has a GitHub issue.** Search the existing issues first. When no
+  issue exists, open one, and then link it in the pull request with `Fixes #123`. The issue
+  is where we agree on the problem before somebody reviews a solution.
+- **Create your branch from `main`.**
+- **The title of the pull request is a [conventional commit]**, such as
+  `fix: handle missing weight`. We squash a pull request into one commit.
+  The release tooling reads the title to make the release and the changelog.
+- **Add a test for each behavior that you change.**
+- **Run the checks before you open the pull request.** A pull request with a failed check
+  is not reviewed.
+- **Report a security vulnerability in private**, as [SECURITY.md](SECURITY.md) says.
 
-## Prerequisites
+## Set up the project
 
-The release tooling needs:
+You need:
 
-- Node.js 24, version 24.21 or later
-- pnpm 12, version 12.11 or later
-
-Volta must not be installed: its `yarn` ignores `packageManager` and `devEngines`.
-
-## Development checks
+- PHP 8.2 or later with the `gd` and `zlib` extensions, and Composer
+- Node.js 24, version 24.21 or later, for the JavaScript syntax check and the release tooling
+- pnpm 12, version 12.11 or later, for the release tooling
 
 Install the development dependencies:
 
-```sh
+```shell
 composer install --working-dir=plugin/extension/myparcel
 ```
 
-Before opening a pull request, run:
+## Run the tests
 
-```sh
+```shell
 composer validate --working-dir=plugin/extension/myparcel --strict
 plugin/extension/myparcel/vendor/bin/phpunit \
   --configuration plugin/extension/myparcel/phpunit.xml.dist
@@ -38,7 +43,14 @@ find plugin/extension/myparcel -name '*.js' \
 The pull request workflow also verifies compatibility with OpenCart 4.1.0.3
 and builds the installable package.
 
-Use short, conventional commit messages such as `fix: handle missing weight`.
+## Build the package
 
-Security vulnerabilities must be reported privately according to
-[SECURITY.md](SECURITY.md).
+```shell
+bin/build-release-zip
+```
+
+The package is written to `dist/myparcel.ocmod.zip`. Do not make the zip by hand: the script
+installs only the production dependencies, and it gives the third-party libraries a private
+namespace, so that they do not conflict with OpenCart or with other extensions.
+
+[conventional commit]: https://www.conventionalcommits.org/en/v1.0.0/#summary
