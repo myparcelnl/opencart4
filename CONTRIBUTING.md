@@ -28,6 +28,10 @@ Install the development dependencies:
 composer install --working-dir=plugin/extension/myparcel
 ```
 
+`.claude/settings.json` turns on the Claude Code plugin `external-integrations-basekit` for
+MyParcel developers. Only they can read the repository that holds it. For everyone else,
+Claude Code cannot load the plugin and works without it.
+
 ## Run the tests
 
 ```shell

@@ -6,8 +6,7 @@
 - Read `CONTRIBUTING.md` before you change a file, open an issue or open a pull request.
   Follow every rule and workflow that it defines, also for code and development.
   Developers and agents follow the same rules, so this file does not repeat them.
-- Follow the coding standards that the repository configures, such as its ESLint, Prettier
-  and PHP CS configs. Where no config enforces a standard, follow the existing style of the
+- This repository configures no linter and no formatter. Follow the existing style of the
   code. A change in another style hides the real change in the diff.
 
 ### MyParcel stack
