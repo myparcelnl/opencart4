@@ -10,8 +10,8 @@
   `fix: handle missing weight`. We squash a pull request into one commit.
   The release tooling reads the title to make the release and the changelog.
 - **Add a test for each behavior that you change.**
-- **Run the checks before you open the pull request.** A pull request with a failed check
-  is not reviewed.
+- **Run the tests before you open the pull request.** A pull request with a failed test is
+  not reviewed.
 - **Report a security vulnerability in private**, as [SECURITY.md](SECURITY.md) says.
 
 ## Set up the project

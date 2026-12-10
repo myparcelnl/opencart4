@@ -49,7 +49,6 @@ In OpenCart:
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open an issue or a pull request.
-Report a security issue in private, as [SECURITY.md](SECURITY.md) says.
 
 ## License
 
