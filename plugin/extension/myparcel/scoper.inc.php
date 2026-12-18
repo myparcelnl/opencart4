@@ -11,7 +11,7 @@ use Isolated\Symfony\Component\Finder\Finder;
  */
 return [
     'prefix' => '_MyParcelNL',
-    'php-version' => '8.2',
+    'php-version' => '8.3',
 
     'finders' => [
         Finder::create()->append([

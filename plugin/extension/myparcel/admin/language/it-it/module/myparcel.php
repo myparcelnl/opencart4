@@ -209,6 +209,7 @@ $_['text_postcode_heading'] = 'Il codice postale non è obbligatorio nel checkou
 $_['text_postcode_warning'] = 'OpenCart non richiede un codice postale per %s (%s); il checkout accetta quindi ordini che MyParcel non può spedire. Attiva "CAP obbligatorio" per i paesi verso cui spedisci.';
 $_['button_open_countries'] = 'Apri paesi';
 $_['error_opencart_version'] = 'MyParcel richiede OpenCart %s o versione successiva; questo negozio usa la versione %s.';
+$_['error_php_version'] = 'MyParcel richiede PHP %s o versione successiva; questo negozio usa la versione %s.';
 
 // Event descriptions shown in OpenCart admin
 $_['event_checkout_shipping_method'] = 'MyParcel aggiunge le Opzioni di consegna ai metodi di spedizione del checkout.';

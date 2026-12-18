@@ -25,6 +25,7 @@ $_['help_name'] = 'Mostrato ai clienti nel checkout.';
 // Error
 $_['error_permission'] = 'Attenzione: non disponi dei permessi per modificare la spedizione MyParcel.';
 $_['error_opencart_version'] = 'MyParcel richiede OpenCart %s o versione successiva; questo negozio usa la versione %s.';
+$_['error_php_version'] = 'MyParcel richiede PHP %s o versione successiva; questo negozio usa la versione %s.';
 
 // Cross-link to the module settings
 $_['button_module_settings'] = 'Impostazioni modulo';

@@ -9,7 +9,7 @@ to MyParcel for delivery options, shipment exports, labels and track & trace.
 ## Requirements
 
 - OpenCart 4.1.0.3 or newer
-- PHP 8.2 or newer
+- PHP 8.3 or newer
 - A MyParcel account and API key
 
 ## Features

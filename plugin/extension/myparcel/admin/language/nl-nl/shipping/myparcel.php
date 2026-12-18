@@ -25,6 +25,7 @@ $_['help_name'] = 'Wordt aan klanten getoond in de checkout.';
 // Error
 $_['error_permission'] = 'Waarschuwing: je hebt geen rechten om MyParcel-verzending aan te passen.';
 $_['error_opencart_version'] = 'MyParcel vereist OpenCart %s of nieuwer; deze shop gebruikt %s.';
+$_['error_php_version'] = 'MyParcel vereist PHP %s of nieuwer; deze shop gebruikt %s.';
 
 // Cross-link naar de module-instellingen
 $_['button_module_settings'] = 'Module-instellingen';
