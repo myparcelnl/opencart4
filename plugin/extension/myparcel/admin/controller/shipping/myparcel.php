@@ -130,16 +130,32 @@ class Myparcel extends \Opencart\System\Engine\Controller
         $this->removePermissions();
     }
 
-    /** Reject unsupported OpenCart versions and undo the core's early registration. */
+    /** Reject unsupported PHP and OpenCart versions and undo the core's early registration. */
     private function assertCompatibleVersion(): void
     {
-        if (version_compare(VERSION, OpenCartCompatibility::MINIMUM_VERSION, '>=')) {
+        $error = $this->compatibilityError();
+
+        if (null === $error) {
             return;
         }
 
         $this->rollbackInstallation();
 
-        throw new \RuntimeException(sprintf(
+        throw $error;
+    }
+
+    /** The error for a PHP or OpenCart version that is too low, or null when both are supported. */
+    private function compatibilityError(): ?\RuntimeException
+    {
+        if (!myparcel_is_php_version_supported()) {
+            return myparcel_php_version_error($this->language->get('error_php_version'));
+        }
+
+        if (version_compare(VERSION, OpenCartCompatibility::MINIMUM_VERSION, '>=')) {
+            return null;
+        }
+
+        return new \RuntimeException(sprintf(
             $this->language->get('error_opencart_version'),
             OpenCartCompatibility::MINIMUM_VERSION,
             VERSION

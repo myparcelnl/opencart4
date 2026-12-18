@@ -209,6 +209,7 @@ $_['text_postcode_heading'] = 'Postcode is niet verplicht in de checkout';
 $_['text_postcode_warning'] = 'OpenCart vereist geen postcode voor %s (%s); de checkout accepteert daardoor orders die MyParcel niet kan verzenden. Zet "Postcode verplicht" aan voor de landen waarnaar je verzendt.';
 $_['button_open_countries'] = 'Landen openen';
 $_['error_opencart_version'] = 'MyParcel vereist OpenCart %s of nieuwer; deze shop draait %s.';
+$_['error_php_version'] = 'MyParcel vereist PHP %s of nieuwer; deze shop draait %s.';
 
 // Eventbeschrijvingen in de OpenCart-admin
 $_['event_checkout_shipping_method'] = 'MyParcel voegt Delivery Options toe aan de verzendmethoden in de checkout.';

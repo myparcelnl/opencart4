@@ -14,7 +14,7 @@ explains how to set up and use the extension.
 ## Requirements
 
 - OpenCart 4.1.0.3 or newer
-- PHP 8.2 or newer
+- PHP 8.3 or newer
 - A MyParcel account and API key
 
 ## Features

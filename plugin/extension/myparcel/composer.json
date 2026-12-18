@@ -5,7 +5,7 @@
     "license": "MIT",
     "require": {
         "guzzlehttp/guzzle": "^7.10",
-        "php": "^8.2",
+        "php": "^8.3",
         "myparcelnl/sdk": "^11.0@beta"
     },
     "autoload": {
@@ -19,6 +19,7 @@
         }
     },
     "config": {
+        "platform-check": false,
         "sort-packages": true
     },
     "scripts": {

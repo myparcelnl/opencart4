@@ -25,6 +25,7 @@ $_['help_name'] = 'Shown to customers in checkout.';
 // Error
 $_['error_permission'] = 'Warning: You do not have permission to modify MyParcel shipping.';
 $_['error_opencart_version'] = 'MyParcel requires OpenCart %s or newer; this shop runs %s.';
+$_['error_php_version'] = 'MyParcel requires PHP %s or newer; this shop runs %s.';
 
 // Cross-link to the module settings
 $_['button_module_settings'] = 'Module settings';
