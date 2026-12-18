@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  test-php:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -56,3 +56,16 @@ jobs:
         run: |
           git clone --depth 1 --branch 4.1.0.3 https://github.com/opencart/opencart.git /tmp/opencart-4.1.0.3
           bin/check-oc41-compatibility /tmp/opencart-4.1.0.3
+
+  # The branch rules require a check with this name. A matrix job reports one
+  # check per PHP version instead.
+  test:
+    if: always()
+    needs:
+      - test-php
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check the result of all PHP versions
+        if: needs.test-php.result != 'success'
+        run: exit 1
