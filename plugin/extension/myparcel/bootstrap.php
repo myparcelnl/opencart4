@@ -29,13 +29,29 @@ if (!function_exists('myparcel_required_php_version')) {
     }
 
     /**
-     * Returns the error for a PHP version that is too low.
+     * Returns the error for a PHP or OpenCart version that is too low, or null when
+     * both are supported. The PHP check comes first: below it, the vendor classes
+     * may not load.
      *
-     * @param string $message translated message with placeholders for the required and the current PHP version
+     * @param callable(string): string $translate returns the admin language string for a key
      */
-    function myparcel_php_version_error(string $message): RuntimeException
+    function myparcel_compatibility_error(callable $translate): ?RuntimeException
     {
-        return new RuntimeException(sprintf($message, myparcel_required_php_version(), PHP_VERSION));
+        if (!myparcel_is_php_version_supported()) {
+            return new RuntimeException(sprintf(
+                $translate('error_php_version'),
+                myparcel_required_php_version(),
+                PHP_VERSION
+            ));
+        }
+
+        $minimum = MyParcelNL\OpenCart\Core\Support\OpenCartCompatibility::MINIMUM_VERSION;
+
+        if (version_compare(VERSION, $minimum, '>=')) {
+            return null;
+        }
+
+        return new RuntimeException(sprintf($translate('error_opencart_version'), $minimum, VERSION));
     }
 }
 

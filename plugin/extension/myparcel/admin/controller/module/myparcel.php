@@ -497,7 +497,7 @@ class Myparcel extends \Opencart\System\Engine\Controller
     /** Reject unsupported PHP and OpenCart versions and undo the core's early registration. */
     private function assertCompatibleVersion(): void
     {
-        $error = $this->compatibilityError();
+        $error = myparcel_compatibility_error(fn (string $key): string => $this->language->get($key));
 
         if (null === $error) {
             return;
@@ -509,23 +509,6 @@ class Myparcel extends \Opencart\System\Engine\Controller
         throw $error;
     }
 
-    /** The error for a PHP or OpenCart version that is too low, or null when both are supported. */
-    private function compatibilityError(): ?\RuntimeException
-    {
-        if (!myparcel_is_php_version_supported()) {
-            return myparcel_php_version_error($this->language->get('error_php_version'));
-        }
-
-        if (version_compare(VERSION, OpenCartCompatibility::MINIMUM_VERSION, '>=')) {
-            return null;
-        }
-
-        return new \RuntimeException(sprintf(
-            $this->language->get('error_opencart_version'),
-            OpenCartCompatibility::MINIMUM_VERSION,
-            VERSION
-        ));
-    }
 
     /**
      * Defaults used only for keys missing from both active and durable settings.
