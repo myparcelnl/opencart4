@@ -8,16 +8,16 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  test-php:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         php-version:
-          - '8.2'
           - '8.3'
           - '8.4'
           - '8.5'
+          - '8.6'
     steps:
       - uses: actions/checkout@v4
 
@@ -47,12 +47,25 @@ jobs:
           find plugin/extension/myparcel -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
 
       - name: Verify JavaScript syntax
-        if: matrix.php-version == '8.2'
+        if: matrix.php-version == '8.3'
         run: |
           find plugin/extension/myparcel -name '*.js' -not -path '*/vendor/*' -print0 | xargs -0 -n1 node --check
 
       - name: Verify OpenCart 4.1 OCMOD contract
-        if: matrix.php-version == '8.2'
+        if: matrix.php-version == '8.3'
         run: |
           git clone --depth 1 --branch 4.1.0.3 https://github.com/opencart/opencart.git /tmp/opencart-4.1.0.3
           bin/check-oc41-compatibility /tmp/opencart-4.1.0.3
+
+  # The branch rules require a check with this name. A matrix job reports one
+  # check per PHP version instead.
+  test:
+    if: always()
+    needs:
+      - test-php
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check the result of all PHP versions
+        if: needs.test-php.result != 'success'
+        run: exit 1

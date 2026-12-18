@@ -29,8 +29,8 @@ command -v composer >/dev/null 2>&1 || { echo "composer not found on PATH" >&2; 
 command -v rsync >/dev/null 2>&1 || { echo "rsync not found on PATH" >&2; exit 1; }
 command -v curl >/dev/null 2>&1 || { echo "curl not found on PATH" >&2; exit 1; }
 
-if ! php -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);'; then
-  echo "The release build requires PHP 8.2+; the plugin itself has the same minimum." >&2
+if ! php -r 'require $argv[1] . "/bootstrap.php"; exit(myparcel_is_php_version_supported() ? 0 : 1);' "${PLUGIN_DIR}"; then
+  echo "The release build requires the PHP version that the plugin's composer.json requires." >&2
   exit 1
 fi
 

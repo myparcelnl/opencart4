@@ -209,6 +209,7 @@ $_['text_postcode_heading'] = 'Postal code is not required at checkout';
 $_['text_postcode_warning'] = 'OpenCart does not require a postal code for %s (%s), so the checkout accepts orders MyParcel cannot ship. Enable "Postcode Required" for the countries you ship to.';
 $_['button_open_countries'] = 'Open Countries';
 $_['error_opencart_version'] = 'MyParcel requires OpenCart %s or newer; this store runs %s.';
+$_['error_php_version'] = 'MyParcel requires PHP %s or newer; this store runs %s.';
 
 // Event descriptions shown in OpenCart admin
 $_['event_checkout_shipping_method'] = 'MyParcel adds Delivery Options to the checkout shipping methods.';

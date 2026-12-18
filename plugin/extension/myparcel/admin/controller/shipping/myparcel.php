@@ -2,7 +2,6 @@
 
 namespace Opencart\Admin\Controller\Extension\Myparcel\Shipping;
 
-use MyParcelNL\OpenCart\Core\Support\OpenCartCompatibility;
 use MyParcelNL\OpenCart\Core\Settings\PluginStateStore;
 use MyParcelNL\OpenCart\Core\Settings\SettingKeys;
 
@@ -130,21 +129,20 @@ class Myparcel extends \Opencart\System\Engine\Controller
         $this->removePermissions();
     }
 
-    /** Reject unsupported OpenCart versions and undo the core's early registration. */
+    /** Reject unsupported PHP and OpenCart versions and undo the core's early registration. */
     private function assertCompatibleVersion(): void
     {
-        if (version_compare(VERSION, OpenCartCompatibility::MINIMUM_VERSION, '>=')) {
+        $error = myparcel_compatibility_error(fn (string $key): string => $this->language->get($key));
+
+        if (null === $error) {
             return;
         }
 
         $this->rollbackInstallation();
 
-        throw new \RuntimeException(sprintf(
-            $this->language->get('error_opencart_version'),
-            OpenCartCompatibility::MINIMUM_VERSION,
-            VERSION
-        ));
+        throw $error;
     }
+
 
     /**
      * Defaults used only when no active or durable value exists.
