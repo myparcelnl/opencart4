@@ -28,10 +28,6 @@ Install the development dependencies:
 composer install --working-dir=plugin/extension/myparcel
 ```
 
-`.claude/settings.json` turns on the Claude Code plugin `external-integrations-basekit` for
-MyParcel developers. Only they can read the repository that holds it. For everyone else,
-Claude Code cannot load the plugin and works without it.
-
 ## Run the tests
 
 ```shell
@@ -56,5 +52,11 @@ bin/build-release-zip
 The package is written to `dist/myparcel.ocmod.zip`. Do not make the zip by hand: the script
 installs only the production dependencies, and it gives the third-party libraries a private
 namespace, so that they do not conflict with OpenCart or with other extensions.
+
+## Using Claude
+
+`.claude/settings.json` turns on the Claude Code plugin `external-integrations-basekit` for
+MyParcel developers. Only they can read the repository that holds it. For everyone else,
+Claude Code cannot load the plugin and works without it.
 
 [conventional commit]: https://www.conventionalcommits.org/en/v1.0.0/#summary
