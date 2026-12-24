@@ -6,7 +6,7 @@ create the shipments, the labels and the track & trace links from the OpenCart
 admin.
 
 The [manual on the developer portal](https://developer.myparcel.com/platforms/opencart.html)
-describes each setting.
+explains how to set up and use the extension.
 
 > The extension is currently in pre-release. The latest version in the
 > extension manifest is `1.0.0-beta.10`.
