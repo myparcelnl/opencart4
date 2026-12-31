@@ -35,14 +35,14 @@ if (!function_exists('myparcel_required_php_version')) {
      *
      * @param callable(string): string $translate returns the admin language string for a key
      */
-    function myparcel_compatibility_error(callable $translate): ?RuntimeException
+    function myparcel_compatibility_error(callable $translate): ?string
     {
         if (!myparcel_is_php_version_supported()) {
-            return new RuntimeException(sprintf(
+            return sprintf(
                 $translate('error_php_version'),
                 myparcel_required_php_version(),
                 PHP_VERSION
-            ));
+            );
         }
 
         $minimum = MyParcelNL\OpenCart\Core\Support\OpenCartCompatibility::MINIMUM_VERSION;
@@ -51,7 +51,23 @@ if (!function_exists('myparcel_required_php_version')) {
             return null;
         }
 
-        return new RuntimeException(sprintf($translate('error_opencart_version'), $minimum, VERSION));
+        return sprintf($translate('error_opencart_version'), $minimum, VERSION);
+    }
+
+    /**
+     * Shows an error to the merchant who clicks an install button in the OpenCart
+     * admin, and ends the request.
+     */
+    function myparcel_refuse_install(Opencart\System\Library\Response $response, string $error): never
+    {
+        // The install button only shows an error from a JSON response. OpenCart answers an
+        // exception with plain text or a redirect, so the merchant would not see it.
+        $response->addHeader('Content-Type: application/json');
+        $response->setOutput(json_encode(['error' => $error]));
+        $response->output();
+
+        // OpenCart would replace this response with its own success message.
+        exit;
     }
 }
 

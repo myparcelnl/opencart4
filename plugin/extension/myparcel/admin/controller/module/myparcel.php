@@ -506,7 +506,7 @@ class Myparcel extends \Opencart\System\Engine\Controller
         $this->removePermissions();
         $this->unregisterModule();
 
-        throw $error;
+        myparcel_refuse_install($this->response, $error);
     }
 
 

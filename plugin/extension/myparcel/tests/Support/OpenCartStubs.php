@@ -35,3 +35,24 @@ class Model
 class Controller extends Model
 {
 }
+
+namespace Opencart\System\Library;
+
+class Response
+{
+    private string $output = '';
+
+    public function addHeader(string $header): void
+    {
+    }
+
+    public function setOutput(string $output): void
+    {
+        $this->output = $output;
+    }
+
+    public function output(): void
+    {
+        echo $this->output;
+    }
+}

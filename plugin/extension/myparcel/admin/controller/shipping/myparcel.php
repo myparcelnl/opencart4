@@ -140,7 +140,7 @@ class Myparcel extends \Opencart\System\Engine\Controller
 
         $this->rollbackInstallation();
 
-        throw $error;
+        myparcel_refuse_install($this->response, $error);
     }
 
 
